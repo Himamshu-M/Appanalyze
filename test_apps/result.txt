@@ -1,0 +1,13 @@
+(.venv) PS D:\Appanalyze> py extractors\android_extractor.py D:\Appanalyze\test_apps\DivaApplication.apk    
+[*] Preparing workspace for: DivaApplication.apk
+[*] Unzipping raw APK...
+[*] Running apktool (manifest & resources)...
+[*] Running jadx (decompiling DEX to Java)...
+[+] Android extraction complete!
+
+--- Extraction Summary ---
+apk_path: D:\Appanalyze\test_apps\DivaApplication.apk
+manifest_path: D:\Appanalyze\workspace\android\apktool_out\AndroidManifest.xml
+res_dir: D:\Appanalyze\workspace\android\apktool_out\res
+sources_dir: D:\Appanalyze\workspace\android\jadx_out\sources
+native_libs: 7 files found
