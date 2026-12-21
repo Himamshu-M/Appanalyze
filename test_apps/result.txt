@@ -41,3 +41,112 @@ frameworks: 4 found
 dylibs: 0 found
 extra_plists: 2 found
 (.venv) PS D:\Appanalyze> 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+(.venv) PS D:\Appanalyze> py analyzers\manifest_analyzer.py workspace\android\apktool_out\AndroidManifest.xml    
+
+Package: jakhar.aseem.diva (vUnknown)
+Permissions: 3 total (2 dangerous)
+Exported components: 4
+Findings: 8
+
+[
+  {
+    "rule_id": "MANIFEST_DEBUGGABLE",
+    "title": "Application Is Debuggable",
+    "severity": "High",
+    "owasp": "M8: Security Misconfiguration",
+    "file": "D:\\Appanalyze\\workspace\\android\\apktool_out\\AndroidManifest.xml",
+    "description": "The app has android:debuggable set to true, allowing runtime debugging and inspection.",
+    "evidence": "android:debuggable=\"true\"",
+    "remediation": "Set android:debuggable=\"false\" (or omit it) in release builds."
+  },
+  {
+    "rule_id": "MANIFEST_ALLOW_BACKUP",
+    "title": "Application Backup Enabled",
+    "severity": "Medium",
+    "owasp": "M9: Insecure Data Storage",
+    "file": "D:\\Appanalyze\\workspace\\android\\apktool_out\\AndroidManifest.xml",
+    "description": "android:allowBackup is enabled, which may allow app data extraction via ADB backups.",
+    "evidence": "android:allowBackup=\"true\" (or default)",
+    "remediation": "Set android:allowBackup=\"false\" or configure strict backup extraction rules."
+  },
+  {
+    "rule_id": "MANIFEST_EXPORTED_ACTIVITY",
+    "title": "Exported Activity Without Permission",
+    "severity": "Medium",
+    "owasp": "M8: Security Misconfiguration",
+    "file": "D:\\Appanalyze\\workspace\\android\\apktool_out\\AndroidManifest.xml",
+    "description": "The activity 'jakhar.aseem.diva.MainActivity' is exported and lacks an android:permission attribute, making it accessible to other apps on the device.",
+    "evidence": "<activity android:name=\"jakhar.aseem.diva.MainActivity\" exported=\"None\">",
+    "remediation": "Set android:exported=\"false\" if internal, or enforce a signature-level permission."
+  },
+  {
+    "rule_id": "MANIFEST_EXPORTED_ACTIVITY",
+    "title": "Exported Activity Without Permission",
+    "severity": "Medium",
+    "owasp": "M8: Security Misconfiguration",
+    "file": "D:\\Appanalyze\\workspace\\android\\apktool_out\\AndroidManifest.xml",
+    "description": "The activity 'jakhar.aseem.diva.APICredsActivity' is exported and lacks an android:permission attribute, making it accessible to other apps on the device.",
+    "evidence": "<activity android:name=\"jakhar.aseem.diva.APICredsActivity\" exported=\"None\">",
+    "remediation": "Set android:exported=\"false\" if internal, or enforce a signature-level permission."
+  },
+  {
+    "rule_id": "MANIFEST_EXPORTED_ACTIVITY",
+    "title": "Exported Activity Without Permission",
+    "severity": "Medium",
+    "owasp": "M8: Security Misconfiguration",
+    "file": "D:\\Appanalyze\\workspace\\android\\apktool_out\\AndroidManifest.xml",
+    "description": "The activity 'jakhar.aseem.diva.APICreds2Activity' is exported and lacks an android:permission attribute, making it accessible to other apps on the device.",
+    "evidence": "<activity android:name=\"jakhar.aseem.diva.APICreds2Activity\" exported=\"None\">",
+    "remediation": "Set android:exported=\"false\" if internal, or enforce a signature-level permission."
+  },
+  {
+    "rule_id": "MANIFEST_EXPORTED_PROVIDER",
+    "title": "Exported Provider Without Permission",
+    "severity": "High",
+    "owasp": "M8: Security Misconfiguration",
+    "file": "D:\\Appanalyze\\workspace\\android\\apktool_out\\AndroidManifest.xml",
+    "description": "The provider 'jakhar.aseem.diva.NotesProvider' is exported and lacks an android:permission attribute, making it accessible to other apps on the device.",
+    "evidence": "<provider android:name=\"jakhar.aseem.diva.NotesProvider\" exported=\"true\">",
+    "remediation": "Set android:exported=\"false\" if internal, or enforce a signature-level permission."
+  },
+  {
+    "rule_id": "MANIFEST_DANGEROUS_PERMISSION",
+    "title": "Dangerous Permission Requested: WRITE_EXTERNAL_STORAGE",
+    "severity": "Low",
+    "owasp": "M8: Security Misconfiguration",
+    "file": "D:\\Appanalyze\\workspace\\android\\apktool_out\\AndroidManifest.xml",
+    "description": "The app requests sensitive permission 'android.permission.WRITE_EXTERNAL_STORAGE'. Verify it is strictly necessary.",
+    "evidence": "<uses-permission android:name=\"android.permission.WRITE_EXTERNAL_STORAGE\" />",
+    "remediation": "Follow least-privilege principles and remove any unused permissions."
+  },
+  {
+    "rule_id": "MANIFEST_DANGEROUS_PERMISSION",
+    "title": "Dangerous Permission Requested: READ_EXTERNAL_STORAGE",
+    "severity": "Low",
+    "owasp": "M8: Security Misconfiguration",
+    "file": "D:\\Appanalyze\\workspace\\android\\apktool_out\\AndroidManifest.xml",
+    "description": "The app requests sensitive permission 'android.permission.READ_EXTERNAL_STORAGE'. Verify it is strictly necessary.",
+    "evidence": "<uses-permission android:name=\"android.permission.READ_EXTERNAL_STORAGE\" />",
+    "remediation": "Follow least-privilege principles and remove any unused permissions."
+  }
+]
+(.venv) PS D:\Appanalyze> 
