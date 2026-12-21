@@ -11,3 +11,33 @@ manifest_path: D:\Appanalyze\workspace\android\apktool_out\AndroidManifest.xml
 res_dir: D:\Appanalyze\workspace\android\apktool_out\res
 sources_dir: D:\Appanalyze\workspace\android\jadx_out\sources
 native_libs: 7 files found
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+(.venv) PS D:\Appanalyze> py extractors\ios_extractor.py D:\Appanalyze\test_apps\DVIA-v2.ipa          
+[*] Preparing workspace for: DVIA-v2.ipa
+[*] Unzipping IPA...
+[*] Locating .app bundle...
+[*] Parsing Info.plist...
+[+] iOS extraction complete!
+
+--- Extraction Summary ---
+app_name: DVIA-v2
+bundle_id: com.highaltitudehacks.DVIAswiftv2
+version: 2.0
+main_binary: D:\Appanalyze\workspace\ios\unzipped\Payload\DVIA-v2.app\DVIA-v2
+frameworks: 4 found
+dylibs: 0 found
+extra_plists: 2 found
+(.venv) PS D:\Appanalyze> 
