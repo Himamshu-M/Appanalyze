@@ -1,0 +1,27 @@
+rules:
+  - id: STORAGE_MODE_WORLD_READABLE
+    title: "World-Readable/Writable File Mode"
+    owasp: "M9: Insecure Data Storage"
+    severity: "High"
+    extensions: [".java", ".kt"]
+    pattern: "MODE_WORLD_READABLE|MODE_WORLD_WRITEABLE"
+    description: "Exposes app files to other applications on the device."
+    remediation: "Use Context.MODE_PRIVATE or EncryptedFile."
+
+  - id: CRYPTO_WEAK_HASH
+    title: "Weak Hash Algorithm (MD5 / SHA-1)"
+    owasp: "M10: Insufficient Cryptography"
+    severity: "Medium"
+    extensions: [".java", ".kt"]
+    pattern: 'MessageDigest\.getInstance\(["''](MD5|SHA-1|SHA1)["'']\)'
+    description: "MD5 and SHA-1 are vulnerable to collision attacks."
+    remediation: "Use SHA-256 or SHA-512."
+
+  - id: NETWORK_HTTP_URL
+    title: "Hardcoded Cleartext HTTP URL"
+    owasp: "M5: Insecure Communication"
+    severity: "Medium"
+    extensions: [".java", ".kt", ".xml"]
+    pattern: 'http://(?!schemas\.android\.com|www\.w3\.org|ns\.adobe\.com)[a-zA-Z0-9.-]+'
+    description: "Unencrypted HTTP traffic can be intercepted or tampered with."
+    remediation: "Switch all endpoints to HTTPS."
