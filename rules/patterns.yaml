@@ -243,7 +243,7 @@ rules:
   # ------------------------------------------------------------
 
   - id: CRYPTO_WEAK_HASH
-    title: "Use of Weak Hashing Algorithm"
+    title: "Use of Weak Hashing Algorithm (MD5 / SHA-1)"
     owasp: "M10: Insufficient Cryptography"
     severity: "Medium"
     confidence: "High"
@@ -255,13 +255,109 @@ rules:
       The application requests the MD5 or SHA-1 hashing algorithm.
       These algorithms have known collision weaknesses.
     remediation: >
-      Use SHA-256 or SHA-512 for general cryptographic hashing
-      where appropriate. For password storage, use Argon2id,
-      bcrypt or PBKDF2 with a unique salt.
+      Use SHA-256 or SHA-512 for general cryptographic hashing.
+      For password storage, use Argon2id, bcrypt, or PBKDF2 with
+      a unique salt.
     false_positive_note: >
-      Assess the purpose of the hash. Legacy compatibility,
-      checksums and security-sensitive integrity verification
-      have different risk implications.
+      Assess the purpose of the hash. Legacy compatibility and
+      non-security checksums have lower risk than password hashing
+      or integrity verification.
+
+  - id: CRYPTO_WEAK_CIPHER
+    title: "Weak or Deprecated Encryption Algorithm (DES / 3DES / RC4)"
+    owasp: "M10: Insufficient Cryptography"
+    severity: "High"
+    confidence: "High"
+    extensions: [".java", ".kt"]
+    match_scope: "line"
+    pattern: |-
+      (?i)\bCipher\s*\.\s*getInstance\s*\(\s*["'](?:DES|DESede|3DES|RC4|ARCFOUR|Blowfish)(?:/[^"']*)?["']\s*\)
+    description: >
+      A weak or deprecated symmetric cipher (DES, 3DES, RC4, or Blowfish)
+      was detected. These algorithms are vulnerable to brute-force or
+      cryptanalytic attacks.
+    remediation: >
+      Replace with AES-256 in an authenticated mode such as AES/GCM/NoPadding.
+    false_positive_note: >
+      Rarely acceptable only when required to decrypt legacy data
+      for migration.
+
+  - id: CRYPTO_AES_ECB_MODE
+    title: "Insecure AES Mode (ECB or Default AES)"
+    owasp: "M10: Insufficient Cryptography"
+    severity: "High"
+    confidence: "High"
+    extensions: [".java", ".kt"]
+    match_scope: "line"
+    pattern: |-
+      (?i)\bCipher\s*\.\s*getInstance\s*\(\s*["']AES(?:/ECB(?:/[^"']*)?)?["']\s*\)
+    description: >
+      AES is configured to use ECB mode (explicitly or by omitting the
+      mode, which defaults to ECB on Android/Java). ECB encrypts identical
+      plaintext blocks into identical ciphertext blocks, leaking patterns.
+    remediation: >
+      Use AES/GCM/NoPadding with a unique, randomly generated IV/nonce
+      for every encryption operation.
+    false_positive_note: >
+      Always inspect the cipher transformation string. Defaults in JCE
+      make bare "AES" equivalent to ECB mode.
+
+  - id: CRYPTO_INSECURE_RANDOM
+    title: "Use of Insecure Random Number Generator"
+    owasp: "M10: Insufficient Cryptography"
+    severity: "Medium"
+    confidence: "Medium"
+    extensions: [".java", ".kt"]
+    match_scope: "line"
+    pattern: |-
+      \b(?:new\s+Random\s*\(|java\.util\.Random\b|Math\.random\s*\()
+    description: >
+      A non-cryptographic pseudo-random number generator (PRNG) was
+      detected. Its output is predictable if used for security tokens,
+      OTPs, salts, IVs, or encryption keys.
+    remediation: >
+      Use java.security.SecureRandom for all security-sensitive random
+      value generation.
+    false_positive_note: >
+      Safe for non-security uses such as UI animations, games, or
+      random shuffling.
+
+  - id: CRYPTO_HARDCODED_KEY_OR_IV
+    title: "Potential Hardcoded Cryptographic Key or IV"
+    owasp: "M10: Insufficient Cryptography"
+    severity: "High"
+    confidence: "Medium"
+    extensions: [".java", ".kt"]
+    match_scope: "line"
+    pattern: |-
+      \b(?:SecretKeySpec|IvParameterSpec)\s*\(\s*["'][^"']+["']\s*\.getBytes
+    description: >
+      A cryptographic key or initialization vector (IV) appears to be
+      constructed directly from a hardcoded string literal.
+    remediation: >
+      Generate keys and IVs dynamically using SecureRandom and store
+      keys inside the Android Keystore.
+    false_positive_note: >
+      Verify whether the literal is an actual key/IV or test/placeholder code.
+
+  - id: CRYPTO_IOS_WEAK_COMMONCRYPTO
+    title: "iOS Weak CommonCrypto Algorithm or ECB Mode"
+    owasp: "M10: Insufficient Cryptography"
+    severity: "High"
+    confidence: "High"
+    extensions: [".swift", ".m", ".mm", ".h"]
+    match_scope: "line"
+    pattern: |-
+      \b(?:kCCAlgorithmDES|kCCAlgorithm3DES|kCCAlgorithmRC4|kCCOptionECBMode|CC_MD5|CC_SHA1)\b
+    description: >
+      Weak CommonCrypto constants (DES, 3DES, RC4, ECB mode, MD5, or SHA-1)
+      were detected in iOS source code.
+    remediation: >
+      Use Apple CryptoKit (AES.GCM, SHA256) or AES-256 with a secure
+      authenticated mode and random IV.
+    false_positive_note: >
+      Confirm whether the usage is for security-sensitive data or
+      legacy compatibility.
 
   # ------------------------------------------------------------
   # 6. INSECURE NETWORK COMMUNICATION

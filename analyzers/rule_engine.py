@@ -115,4 +115,5 @@ if __name__ == "__main__":
     engine = RuleEngine()
     results = engine.scan_directory(sys.argv[1])
     print(f"\n[+] Total matches: {len(results)}\n")
-    print(json.dumps(results[:10], indent=2))
+    #print(json.dumps(results[:10], indent=2))#for only first 10 results
+    print(json.dumps(results, indent=2))#for complete results

@@ -170,8 +170,7 @@ Findings: 8
 
 
 
-PS D:\Appanalyze> (Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned) ; (& d:\Appanalyze\.venv\Scripts\Activate.ps1)
-(.venv) PS D:\Appanalyze> py analyzers\rule_engine.py workspace\android\jadx_out\sources    
+(.venv) PS D:\Appanalyze> py analyzers\rule_engine.py workspace\android\jadx_out\sources
 
 [+] Total matches: 32
 
@@ -305,6 +304,292 @@ PS D:\Appanalyze> (Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSig
     "description": "Standard SQLite database functionality was detected. SQLite does not automatically encrypt database contents.",
     "remediation": "Assess the sensitivity of stored data. Use SQLCipher or another suitable encryption mechanism if sensitive information must be stored locally.",
     "false_positive_note": "SQLite usage is not inherently insecure. Non-sensitive application data can be stored in a standard database."
+  },
+  {
+    "rule_id": "STORAGE_UNENCRYPTED_SQLITE",
+    "title": "Potentially Unencrypted SQLite Database",
+    "severity": "Low",
+    "confidence": "High",
+    "owasp": "M9: Insecure Data Storage",
+    "file": "D:\\Appanalyze\\workspace\\android\\jadx_out\\sources\\jakhar\\aseem\\diva\\NotesProvider.java",
+    "line": 38,
+    "snippet": "private static class DBHelper extends SQLiteOpenHelper {",
+    "description": "Standard SQLite database functionality was detected. SQLite does not automatically encrypt database contents.",
+    "remediation": "Assess the sensitivity of stored data. Use SQLCipher or another suitable encryption mechanism if sensitive information must be stored locally.",
+    "false_positive_note": "SQLite usage is not inherently insecure. Non-sensitive application data can be stored in a standard database."
+  },
+  {
+    "rule_id": "STORAGE_UNENCRYPTED_SQLITE",
+    "title": "Potentially Unencrypted SQLite Database",
+    "severity": "Low",
+    "confidence": "High",
+    "owasp": "M9: Insecure Data Storage",
+    "file": "D:\\Appanalyze\\workspace\\android\\jadx_out\\sources\\jakhar\\aseem\\diva\\NotesProvider.java",
+    "line": 43,
+    "snippet": "@Override // android.database.sqlite.SQLiteOpenHelper",
+    "description": "Standard SQLite database functionality was detected. SQLite does not automatically encrypt database contents.",
+    "remediation": "Assess the sensitivity of stored data. Use SQLCipher or another suitable encryption mechanism if sensitive information must be stored locally.",
+    "false_positive_note": "SQLite usage is not inherently insecure. Non-sensitive application data can be stored in a standard database."
+  },
+  {
+    "rule_id": "STORAGE_UNENCRYPTED_SQLITE",
+    "title": "Potentially Unencrypted SQLite Database",
+    "severity": "Low",
+    "confidence": "High",
+    "owasp": "M9: Insecure Data Storage",
+    "file": "D:\\Appanalyze\\workspace\\android\\jadx_out\\sources\\jakhar\\aseem\\diva\\NotesProvider.java",
+    "line": 55,
+    "snippet": "@Override // android.database.sqlite.SQLiteOpenHelper",
+    "description": "Standard SQLite database functionality was detected. SQLite does not automatically encrypt database contents.",
+    "remediation": "Assess the sensitivity of stored data. Use SQLCipher or another suitable encryption mechanism if sensitive information must be stored locally.",
+    "false_positive_note": "SQLite usage is not inherently insecure. Non-sensitive application data can be stored in a standard database."
+  },
+  {
+    "rule_id": "STORAGE_UNENCRYPTED_SQLITE",
+    "title": "Potentially Unencrypted SQLite Database",
+    "severity": "Low",
+    "confidence": "High",
+    "owasp": "M9: Insecure Data Storage",
+    "file": "D:\\Appanalyze\\workspace\\android\\jadx_out\\sources\\jakhar\\aseem\\diva\\SQLInjectionActivity.java",
+    "line": 20,
+    "snippet": "this.mDB = openOrCreateDatabase(\"sqli\", 0, null);",
+    "description": "Standard SQLite database functionality was detected. SQLite does not automatically encrypt database contents.",
+    "remediation": "Assess the sensitivity of stored data. Use SQLCipher or another suitable encryption mechanism if sensitive information must be stored locally.",
+    "false_positive_note": "SQLite usage is not inherently insecure. Non-sensitive application data can be stored in a standard database."
+  },
+  {
+    "rule_id": "LOG_SENSITIVE_DATA",
+    "title": "Potential Sensitive Information in Application Logs",
+    "severity": "Medium",
+    "confidence": "Medium",
+    "owasp": "M9: Insecure Data Storage",
+    "file": "D:\\Appanalyze\\workspace\\android\\jadx_out\\sources\\android\\support\\v7\\widget\\AppCompatSpinner.java",
+    "line": 108,
+    "snippet": "Log.i(TAG, \"Could not read android:spinnerMode\", e);",
+    "description": "An Android logging statement appears to contain a sensitive-data-related keyword.",
+    "remediation": "Remove sensitive information from application logs. Use sanitized logging and disable verbose diagnostic logging in production builds.",
+    "false_positive_note": "A log message may mention a sensitive keyword without logging the sensitive value. Inspect arguments and variable data flow before confirming."
+  },
+  {
+    "rule_id": "LOG_SENSITIVE_DATA",
+    "title": "Potential Sensitive Information in Application Logs",
+    "severity": "Medium",
+    "confidence": "Medium",
+    "owasp": "M9: Insecure Data Storage",
+    "file": "D:\\Appanalyze\\workspace\\android\\jadx_out\\sources\\android\\support\\v7\\widget\\helper\\ItemTouchHelper.java",
+    "line": 657,
+    "snippet": "Log.e(TAG, \"Start drag has been called but swiping is not enabled\");",
+    "description": "An Android logging statement appears to contain a sensitive-data-related keyword.",
+    "remediation": "Remove sensitive information from application logs. Use sanitized logging and disable verbose diagnostic logging in production builds.",
+    "false_positive_note": "A log message may mention a sensitive keyword without logging the sensitive value. Inspect arguments and variable data flow before confirming."
+  },
+  {
+    "rule_id": "LOG_SENSITIVE_DATA",
+    "title": "Potential Sensitive Information in Application Logs",
+    "severity": "Medium",
+    "confidence": "Medium",
+    "owasp": "M9: Insecure Data Storage",
+    "file": "D:\\Appanalyze\\workspace\\android\\jadx_out\\sources\\android\\support\\v4\\app\\FragmentManagerImpl.java",
+    "line": 200,
+    "snippet": "Log.e(TAG, \"Failed dumping state\", e);",
+    "description": "An Android logging statement appears to contain a sensitive-data-related keyword.",
+    "remediation": "Remove sensitive information from application logs. Use sanitized logging and disable verbose diagnostic logging in production builds.",
+    "false_positive_note": "A log message may mention a sensitive keyword without logging the sensitive value. Inspect arguments and variable data flow before confirming."
+  },
+  {
+    "rule_id": "LOG_SENSITIVE_DATA",
+    "title": "Potential Sensitive Information in Application Logs",
+    "severity": "Medium",
+    "confidence": "Medium",
+    "owasp": "M9: Insecure Data Storage",
+    "file": "D:\\Appanalyze\\workspace\\android\\jadx_out\\sources\\android\\support\\v4\\app\\FragmentManagerImpl.java",
+    "line": 208,
+    "snippet": "Log.e(TAG, \"Failed dumping state\", e2);",
+    "description": "An Android logging statement appears to contain a sensitive-data-related keyword.",
+    "remediation": "Remove sensitive information from application logs. Use sanitized logging and disable verbose diagnostic logging in production builds.",
+    "false_positive_note": "A log message may mention a sensitive keyword without logging the sensitive value. Inspect arguments and variable data flow before confirming."
+  },
+  {
+    "rule_id": "LOG_SENSITIVE_DATA",
+    "title": "Potential Sensitive Information in Application Logs",
+    "severity": "Medium",
+    "confidence": "Medium",
+    "owasp": "M9: Insecure Data Storage",
+    "file": "D:\\Appanalyze\\workspace\\android\\jadx_out\\sources\\android\\support\\v4\\app\\FragmentManagerImpl.java",
+    "line": 1407,
+    "snippet": "Log.v(TAG, \"Popping back stack state: \" + states.get(i3));",
+    "description": "An Android logging statement appears to contain a sensitive-data-related keyword.",
+    "remediation": "Remove sensitive information from application logs. Use sanitized logging and disable verbose diagnostic logging in production builds.",
+    "false_positive_note": "A log message may mention a sensitive keyword without logging the sensitive value. Inspect arguments and variable data flow before confirming."
+  },
+  {
+    "rule_id": "LOG_SENSITIVE_DATA",
+    "title": "Potential Sensitive Information in Application Logs",
+    "severity": "Medium",
+    "confidence": "Medium",
+    "owasp": "M9: Insecure Data Storage",
+    "file": "D:\\Appanalyze\\workspace\\android\\jadx_out\\sources\\android\\support\\v4\\app\\FragmentManagerImpl.java",
+    "line": 1430,
+    "snippet": "Log.v(TAG, \"retainNonConfig: keeping retained \" + f);",
+    "description": "An Android logging statement appears to contain a sensitive-data-related keyword.",
+    "remediation": "Remove sensitive information from application logs. Use sanitized logging and disable verbose diagnostic logging in production builds.",
+    "false_positive_note": "A log message may mention a sensitive keyword without logging the sensitive value. Inspect arguments and variable data flow before confirming."
+  },
+  {
+    "rule_id": "LOG_SENSITIVE_DATA",
+    "title": "Potential Sensitive Information in Application Logs",
+    "severity": "Medium",
+    "confidence": "Medium",
+    "owasp": "M9: Insecure Data Storage",
+    "file": "D:\\Appanalyze\\workspace\\android\\jadx_out\\sources\\android\\support\\v4\\app\\LoaderManagerImpl.java",
+    "line": 112,
+    "snippet": "Log.v(LoaderManagerImpl.TAG, \"  Stopping: \" + this);",
+    "description": "An Android logging statement appears to contain a sensitive-data-related keyword.",
+    "remediation": "Remove sensitive information from application logs. Use sanitized logging and disable verbose diagnostic logging in production builds.",
+    "false_positive_note": "A log message may mention a sensitive keyword without logging the sensitive value. Inspect arguments and variable data flow before confirming."
+  },
+  {
+    "rule_id": "LOG_SENSITIVE_DATA",
+    "title": "Potential Sensitive Information in Application Logs",
+    "severity": "Medium",
+    "confidence": "Medium",
+    "owasp": "M9: Insecure Data Storage",
+    "file": "D:\\Appanalyze\\workspace\\android\\jadx_out\\sources\\android\\support\\v4\\app\\LoaderManagerImpl.java",
+    "line": 514,
+    "snippet": "Log.v(TAG, \"Stopping in \" + this);",
+    "description": "An Android logging statement appears to contain a sensitive-data-related keyword.",
+    "remediation": "Remove sensitive information from application logs. Use sanitized logging and disable verbose diagnostic logging in production builds.",
+    "false_positive_note": "A log message may mention a sensitive keyword without logging the sensitive value. Inspect arguments and variable data flow before confirming."
+  },
+  {
+    "rule_id": "STORAGE_EXTERNAL_STORAGE",
+    "title": "Potentially Insecure External Storage Access",
+    "severity": "Medium",
+    "confidence": "Medium",
+    "owasp": "M9: Insecure Data Storage",
+    "file": "D:\\Appanalyze\\workspace\\android\\jadx_out\\sources\\android\\support\\v4\\content\\ContextCompat.java",
+    "line": 51,
+    "snippet": "single = buildPath(Environment.getExternalStorageDirectory(), DIR_ANDROID, DIR_OBB, context.getPackageName());",
+    "description": "Shared external storage access was detected. Sensitive information stored in shared locations may be exposed to other applications or users.",
+    "remediation": "Store sensitive files in internal application storage. Encrypt sensitive files and apply appropriate access controls.",
+    "false_positive_note": "Public external storage may be appropriate for user-visible media. Not all external storage access is vulnerable."
+  },
+  {
+    "rule_id": "STORAGE_EXTERNAL_APP_DIRECTORY",
+    "title": "Application-Specific External Storage Usage",
+    "severity": "Low",
+    "confidence": "High",
+    "owasp": "M9: Insecure Data Storage",
+    "file": "D:\\Appanalyze\\workspace\\android\\jadx_out\\sources\\android\\support\\v4\\content\\ContextCompat.java",
+    "line": 63,
+    "snippet": "single = ContextCompatFroyo.getExternalFilesDir(context, type);",
+    "description": "The application accesses its app-specific external storage directory.",
+    "remediation": "Avoid storing unencrypted credentials or highly sensitive information in external storage. Prefer internal storage for sensitive application data.",
+    "false_positive_note": "App-specific external directories have stronger isolation than shared external storage on modern Android versions. API usage alone is not a vulnerability."
+  },
+  {
+    "rule_id": "STORAGE_EXTERNAL_STORAGE",
+    "title": "Potentially Insecure External Storage Access",
+    "severity": "Medium",
+    "confidence": "Medium",
+    "owasp": "M9: Insecure Data Storage",
+    "file": "D:\\Appanalyze\\workspace\\android\\jadx_out\\sources\\android\\support\\v4\\content\\ContextCompat.java",
+    "line": 65,
+    "snippet": "single = buildPath(Environment.getExternalStorageDirectory(), DIR_ANDROID, DIR_DATA, context.getPackageName(), DIR_FILES, type);",
+    "description": "Shared external storage access was detected. Sensitive information stored in shared locations may be exposed to other applications or users.",
+    "remediation": "Store sensitive files in internal application storage. Encrypt sensitive files and apply appropriate access controls.",
+    "false_positive_note": "Public external storage may be appropriate for user-visible media. Not all external storage access is vulnerable."
+  },
+  {
+    "rule_id": "STORAGE_EXTERNAL_STORAGE",
+    "title": "Potentially Insecure External Storage Access",
+    "severity": "Medium",
+    "confidence": "Medium",
+    "owasp": "M9: Insecure Data Storage",
+    "file": "D:\\Appanalyze\\workspace\\android\\jadx_out\\sources\\android\\support\\v4\\content\\ContextCompat.java",
+    "line": 79,
+    "snippet": "single = buildPath(Environment.getExternalStorageDirectory(), DIR_ANDROID, DIR_DATA, context.getPackageName(), DIR_CACHE);",
+    "description": "Shared external storage access was detected. Sensitive information stored in shared locations may be exposed to other applications or users.",
+    "remediation": "Store sensitive files in internal application storage. Encrypt sensitive files and apply appropriate access controls.",
+    "false_positive_note": "Public external storage may be appropriate for user-visible media. Not all external storage access is vulnerable."
+  },
+  {
+    "rule_id": "STORAGE_EXTERNAL_APP_DIRECTORY",
+    "title": "Application-Specific External Storage Usage",
+    "severity": "Low",
+    "confidence": "High",
+    "owasp": "M9: Insecure Data Storage",
+    "file": "D:\\Appanalyze\\workspace\\android\\jadx_out\\sources\\android\\support\\v4\\content\\ContextCompatFroyo.java",
+    "line": 15,
+    "snippet": "public static File getExternalFilesDir(Context context, String type) {",
+    "description": "The application accesses its app-specific external storage directory.",
+    "remediation": "Avoid storing unencrypted credentials or highly sensitive information in external storage. Prefer internal storage for sensitive application data.",
+    "false_positive_note": "App-specific external directories have stronger isolation than shared external storage on modern Android versions. API usage alone is not a vulnerability."
+  },
+  {
+    "rule_id": "STORAGE_EXTERNAL_APP_DIRECTORY",
+    "title": "Application-Specific External Storage Usage",
+    "severity": "Low",
+    "confidence": "High",
+    "owasp": "M9: Insecure Data Storage",
+    "file": "D:\\Appanalyze\\workspace\\android\\jadx_out\\sources\\android\\support\\v4\\content\\ContextCompatFroyo.java",
+    "line": 16,
+    "snippet": "return context.getExternalFilesDir(type);",
+    "description": "The application accesses its app-specific external storage directory.",
+    "remediation": "Avoid storing unencrypted credentials or highly sensitive information in external storage. Prefer internal storage for sensitive application data.",
+    "false_positive_note": "App-specific external directories have stronger isolation than shared external storage on modern Android versions. API usage alone is not a vulnerability."
+  },
+  {
+    "rule_id": "STORAGE_EXTERNAL_STORAGE",
+    "title": "Potentially Insecure External Storage Access",
+    "severity": "Medium",
+    "confidence": "Medium",
+    "owasp": "M9: Insecure Data Storage",
+    "file": "D:\\Appanalyze\\workspace\\android\\jadx_out\\sources\\android\\support\\v4\\content\\FileProvider.java",
+    "line": 179,
+    "snippet": "target = buildPath(Environment.getExternalStorageDirectory(), path);",
+    "description": "Shared external storage access was detected. Sensitive information stored in shared locations may be exposed to other applications or users.",
+    "remediation": "Store sensitive files in internal application storage. Encrypt sensitive files and apply appropriate access controls.",
+    "false_positive_note": "Public external storage may be appropriate for user-visible media. Not all external storage access is vulnerable."
+  },
+  {
+    "rule_id": "LOG_SENSITIVE_DATA",
+    "title": "Potential Sensitive Information in Application Logs",
+    "severity": "Medium",
+    "confidence": "Medium",
+    "owasp": "M9: Insecure Data Storage",
+    "file": "D:\\Appanalyze\\workspace\\android\\jadx_out\\sources\\android\\support\\v4\\media\\MediaBrowserCompat.java",
+    "line": 506,
+    "snippet": "Log.d(TAG, \"  mMediaSessionToken=\" + this.mMediaSessionToken);",
+    "description": "An Android logging statement appears to contain a sensitive-data-related keyword.",
+    "remediation": "Remove sensitive information from application logs. Use sanitized logging and disable verbose diagnostic logging in production builds.",
+    "false_positive_note": "A log message may mention a sensitive keyword without logging the sensitive value. Inspect arguments and variable data flow before confirming."
+  },
+  {
+    "rule_id": "LOG_SENSITIVE_DATA",
+    "title": "Potential Sensitive Information in Application Logs",
+    "severity": "Medium",
+    "confidence": "Medium",
+    "owasp": "M9: Insecure Data Storage",
+    "file": "D:\\Appanalyze\\workspace\\android\\jadx_out\\sources\\android\\support\\v4\\media\\MediaBrowserServiceCompat.java",
+    "line": 113,
+    "snippet": "Log.w(MediaBrowserServiceCompat.TAG, \"Calling onConnect() failed. Dropping client. pkg=\" + pkg);",
+    "description": "An Android logging statement appears to contain a sensitive-data-related keyword.",
+    "remediation": "Remove sensitive information from application logs. Use sanitized logging and disable verbose diagnostic logging in production builds.",
+    "false_positive_note": "A log message may mention a sensitive keyword without logging the sensitive value. Inspect arguments and variable data flow before confirming."
+  },
+  {
+    "rule_id": "STORAGE_EXTERNAL_STORAGE",
+    "title": "Potentially Insecure External Storage Access",
+    "severity": "Medium",
+    "confidence": "Medium",
+    "owasp": "M9: Insecure Data Storage",
+    "file": "D:\\Appanalyze\\workspace\\android\\jadx_out\\sources\\android\\support\\v4\\os\\EnvironmentCompat.java",
+    "line": 21,
+    "snippet": "String canonicalExternal = Environment.getExternalStorageDirectory().getCanonicalPath();",
+    "description": "Shared external storage access was detected. Sensitive information stored in shared locations may be exposed to other applications or users.",
+    "remediation": "Store sensitive files in internal application storage. Encrypt sensitive files and apply appropriate access controls.",
+    "false_positive_note": "Public external storage may be appropriate for user-visible media. Not all external storage access is vulnerable."
   }
 ]
 (.venv) PS D:\Appanalyze> 
@@ -313,3 +598,134 @@ PS D:\Appanalyze> (Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSig
 
 
 
+
+sample check on yaml day 7 rules
+(.venv) PS D:\Appanalyze> # 1. Create a temporary test folder and file
+>> New-Item -ItemType Directory -Force -Path test_crypto | Out-Null
+>> @"
+>> import java.security.MessageDigest;
+>> import javax.crypto.Cipher;
+>> import javax.crypto.spec.SecretKeySpec;
+>> import java.util.Random;
+>> 
+>> public class CryptoTest {
+>>     public void test() throws Exception {
+>>         MessageDigest md = MessageDigest.getInstance("MD5");
+>>         Cipher c1 = Cipher.getInstance("DES/ECB/PKCS5Padding");
+>>         Cipher c2 = Cipher.getInstance("AES");
+>>         SecretKeySpec key = new SecretKeySpec("1234567890123456".getBytes(), "AES");
+>>         Random r = new Random();
+>>     }
+>> }
+>> "@ | Out-File -FilePath test_crypto\CryptoTest.java -Encoding utf8
+>> 
+>> # 2. Scan it
+>> py analyzers\rule_engine.py test_crypto
+>> 
+                
+[+] Total matches: 6                      
+
+[
+  {
+    "rule_id": "CRYPTO_INSECURE_RANDOM",
+    "title": "Use of Insecure Random Number Generator",
+    "severity": "Medium",
+    "confidence": "Medium",
+    "owasp": "M10: Insufficient Cryptography",
+    "file": "D:\\Appanalyze\\test_crypto\\CryptoTest.java",
+    "line": 4,
+    "snippet": "import java.util.Random;",
+    "description": "A non-cryptographic pseudo-random number generator (PRNG) was detected. Its output is predictable if used for security tokens, OTPs, salts, IVs, or encryption keys.",
+    "remediation": "Use java.security.SecureRandom for all security-sensitive random value generation.",
+    "false_positive_note": "Safe for non-security uses such as UI animations, games, or random shuffling."
+  },
+  {
+    "rule_id": "CRYPTO_WEAK_HASH",
+    "title": "Use of Weak Hashing Algorithm (MD5 / SHA-1)",
+    "severity": "Medium",
+    "confidence": "High",
+    "owasp": "M10: Insufficient Cryptography",
+    "file": "D:\\Appanalyze\\test_crypto\\CryptoTest.java",
+    "line": 8,
+    "snippet": "MessageDigest md = MessageDigest.getInstance(\"MD5\");",
+    "description": "The application requests the MD5 or SHA-1 hashing algorithm. These algorithms have known collision weaknesses.",
+    "remediation": "Use SHA-256 or SHA-512 for general cryptographic hashing. For password storage, use Argon2id, bcrypt, or PBKDF2 with a unique salt.",
+    "false_positive_note": "Assess the purpose of the hash. Legacy compatibility and non-security checksums have lower risk than password hashing or integrity verification."
+  },
+  {
+    "rule_id": "CRYPTO_WEAK_CIPHER",
+    "title": "Weak or Deprecated Encryption Algorithm (DES / 3DES / RC4)",
+    "severity": "High",
+    "confidence": "High",
+    "owasp": "M10: Insufficient Cryptography",
+    "file": "D:\\Appanalyze\\test_crypto\\CryptoTest.java",
+    "line": 9,
+    "snippet": "Cipher c1 = Cipher.getInstance(\"DES/ECB/PKCS5Padding\");",
+    "description": "A weak or deprecated symmetric cipher (DES, 3DES, RC4, or Blowfish) was detected. These algorithms are vulnerable to brute-force or cryptanalytic attacks.",
+    "remediation": "Replace with AES-256 in an authenticated mode such as AES/GCM/NoPadding.",
+    "false_positive_note": "Rarely acceptable only when required to decrypt legacy data for migration."
+  },
+  {
+    "rule_id": "CRYPTO_AES_ECB_MODE",
+    "title": "Insecure AES Mode (ECB or Default AES)",
+    "severity": "High",
+    "confidence": "High",
+    "owasp": "M10: Insufficient Cryptography",
+    "file": "D:\\Appanalyze\\test_crypto\\CryptoTest.java",
+    "line": 10,
+    "snippet": "Cipher c2 = Cipher.getInstance(\"AES\");",
+    "description": "AES is configured to use ECB mode (explicitly or by omitting the mode, which defaults to ECB on Android/Java). ECB encrypts identical plaintext blocks into identical ciphertext blocks, leaking patterns.",
+    "remediation": "Use AES/GCM/NoPadding with a unique, randomly generated IV/nonce for every encryption operation.",
+    "false_positive_note": "Always inspect the cipher transformation string. Defaults in JCE make bare \"AES\" equivalent to ECB mode."
+  },
+  {
+    "rule_id": "CRYPTO_HARDCODED_KEY_OR_IV",
+    "title": "Potential Hardcoded Cryptographic Key or IV",
+    "severity": "High",
+    "confidence": "Medium",
+    "owasp": "M10: Insufficient Cryptography",
+    "file": "D:\\Appanalyze\\test_crypto\\CryptoTest.java",
+    "line": 11,
+    "snippet": "SecretKeySpec key = new SecretKeySpec(\"1234567890123456\".getBytes(), \"AES\");",
+    "description": "A cryptographic key or initialization vector (IV) appears to be constructed directly from a hardcoded string literal.",
+    "remediation": "Generate keys and IVs dynamically using SecureRandom and store keys inside the Android Keystore.",
+    "false_positive_note": "Verify whether the literal is an actual key/IV or test/placeholder code."
+  },
+  {
+    "rule_id": "CRYPTO_INSECURE_RANDOM",
+    "title": "Use of Insecure Random Number Generator",
+    "severity": "Medium",
+    "confidence": "Medium",
+    "owasp": "M10: Insufficient Cryptography",
+    "file": "D:\\Appanalyze\\test_crypto\\CryptoTest.java",
+    "line": 12,
+    "snippet": "Random r = new Random();",
+    "description": "A non-cryptographic pseudo-random number generator (PRNG) was detected. Its output is predictable if used for security tokens, OTPs, salts, IVs, or encryption keys.",
+    "remediation": "Use java.security.SecureRandom for all security-sensitive random value generation.",
+    "false_positive_note": "Safe for non-security uses such as UI animations, games, or random shuffling."
+  }
+]
+(.venv) PS D:\Appanalyze> Remove-Item -Recurse -Force test_crypto     
+(.venv) PS D:\Appanalyze>                                          
+     
+                                      
+                              
+                                          
+                           
+   
+                            
+                                            
+                                                               
+                                                                  
+                                                 
+                                                                                       
+                                   
+        
+    
+                                                                     
+   
+               
+                                          
+   
+                
+                                          
