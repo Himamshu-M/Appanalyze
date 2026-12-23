@@ -1,0 +1,48 @@
+(.venv) PS D:\Appanalyze> py extractors\ios_extractor.py D:\Appanalyze\test_apps\DVIA-v2.ipa          
+[*] Preparing workspace for: DVIA-v2.ipa
+[*] Unzipping IPA...
+[*] Locating .app bundle...
+[*] Parsing Info.plist...
+[+] iOS extraction complete!
+
+--- Extraction Summary ---
+app_name: DVIA-v2
+bundle_id: com.highaltitudehacks.DVIAswiftv2
+version: 2.0
+main_binary: D:\Appanalyze\workspace\ios\unzipped\Payload\DVIA-v2.app\DVIA-v2
+frameworks: 4 found
+dylibs: 0 found
+extra_plists: 2 found
+(.venv) PS D:\Appanalyze> 
+
+
+
+
+
+(.venv) PS D:\Appanalyze> py analyzers\ios_plist_analyzer.py workspace\ios\unzipped\Payload\DVIA-v2.app\Info.plist    
+{
+  "bundle_id": "com.highaltitudehacks.DVIAswiftv2",
+  "version": "2.0",
+  "findings": [
+    {
+      "rule_id": "IOS_ATS_ARBITRARY_LOADS",
+      "title": "App Transport Security Disabled (NSAllowsArbitraryLoads)",
+      "severity": "High",
+      "owasp": "M5: Insecure Communication",
+      "file": "D:\\Appanalyze\\workspace\\ios\\unzipped\\Payload\\DVIA-v2.app\\Info.plist",
+      "description": "NSAllowsArbitraryLoads is set to true, disabling HTTPS enforcement globally.",
+      "evidence": "NSAppTransportSecurity -> NSAllowsArbitraryLoads = true",
+      "remediation": "Remove NSAllowsArbitraryLoads or set it to false, and enforce HTTPS."
+    },
+    {
+      "rule_id": "IOS_MISSING_PRIVACY_DESCRIPTIONS",
+      "title": "Privacy Usage Description Keys Not Declared",
+      "severity": "Info",
+      "owasp": "M8: Security Misconfiguration",
+      "file": "D:\\Appanalyze\\workspace\\ios\\unzipped\\Payload\\DVIA-v2.app\\Info.plist",
+      "description": "The following privacy keys are not present in Info.plist. If the app accesses these APIs at runtime, iOS will terminate the app.",
+      "evidence": "NSMicrophoneUsageDescription, NSLocationWhenInUseUsageDescription, NSLocationAlwaysAndWhenInUseUsageDescription, NSContactsUsageDescription, NSPhotoLibraryUsageDescription, NSBluetoothAlwaysUsageDescription, NSCalendarsUsageDescription, NSUserTrackingUsageDescription",
+      "remediation": "Add only the usage description keys corresponding to permissions the app actually uses."
+    }
+  ]
+}

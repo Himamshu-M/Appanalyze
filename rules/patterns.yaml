@@ -1,27 +1,381 @@
+
+
 rules:
+  # -------------------------------------------------------------
+  # 1. HARDCODED SECRETS & CREDENTIALS
+  # -------------------------------------------------------------
+
+  - id: SECRET_AWS_ACCESS_KEY
+    title: "Potential AWS Access Key ID"
+    owasp: "M1: Improper Credential Usage"
+    severity: "High"
+    confidence: "High"
+    extensions: [".java", ".kt", ".xml", ".swift", ".m", ".plist", ".json"]
+    match_scope: "file"
+    pattern: |-
+      \b(?:AKIA|ASIA)[A-Z0-9]{16}\b
+    description: >
+      An AWS access key identifier was detected in application
+      source code or resource files.
+    remediation: >
+      Verify the credential exposure. Rotate or revoke exposed
+      credentials. Never embed AWS secret access keys in client
+      applications. Use temporary credentials and least-privilege
+      IAM policies.
+    false_positive_note: >
+      An access key ID alone cannot authenticate to AWS.
+      It is an identifier, not the secret access key.
+
+  - id: SECRET_GOOGLE_API_KEY
+    title: "Potential Hardcoded Google API Key"
+    owasp: "M1: Improper Credential Usage"
+    severity: "Medium"
+    confidence: "High"
+    extensions: [".java", ".kt", ".xml", ".swift", ".m", ".plist", ".json"]
+    match_scope: "file"
+    pattern: |-
+      \bAIza[0-9A-Za-z_-]{35}\b
+    description: >
+      A Google API key was detected in application source
+      code or resource files.
+    remediation: >
+      Restrict the key to required APIs and application identity.
+      Apply Android package and signing certificate restrictions
+      where supported. Monitor usage and rotate compromised keys.
+    false_positive_note: >
+      Google API keys are not automatically unrestricted secrets.
+      Check API and application restrictions before assigning
+      final severity.
+
+  - id: SECRET_GENERIC_CREDENTIAL
+    title: "Potential Hardcoded Password, API Key or Secret"
+    owasp: "M1: Improper Credential Usage"
+    severity: "High"
+    confidence: "Medium"
+    extensions: [".java", ".kt", ".xml", ".swift", ".m", ".plist", ".json"]
+    match_scope: "line"
+    pattern: |-
+      (?i)\b(?:api[_-]?key|client[_-]?secret|secret|password|passwd|auth[_-]?token|access[_-]?token|refresh[_-]?token|private[_-]?key|db[_-]?password)\b\s*[:=]\s*(?:"[^"\r\n]{6,}"|'[^'\r\n]{6,}')
+    description: >
+      A variable or configuration entry contains a suspicious
+      credential-related name followed by a hardcoded string.
+    remediation: >
+      Remove hardcoded credentials. Use backend authentication,
+      secure credential provisioning or platform keystores.
+      Rotate credentials that may already have been exposed.
+    false_positive_note: >
+      May detect placeholders, test credentials, configuration
+      examples or non-sensitive strings.
+
+  - id: SECRET_BEARER_TOKEN
+    title: "Potential Hardcoded JWT Token"
+    owasp: "M1: Improper Credential Usage"
+    severity: "High"
+    confidence: "High"
+    extensions: [".java", ".kt", ".xml", ".swift", ".m", ".plist", ".json"]
+    match_scope: "file"
+    pattern: |-
+      \beyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b
+    description: >
+      A JWT-like three-part token was detected in application files.
+    remediation: >
+      Never embed user session tokens in application binaries.
+      Revoke exposed tokens where possible and issue tokens
+      dynamically following authentication.
+    false_positive_note: >
+      Detects common Base64URL-encoded JWT headers and payloads.
+      Does not validate signature, expiration or authenticity.
+
+  # -------------------------------------------------------------
+  # 2. INSECURE DATA STORAGE - ANDROID
+  # -------------------------------------------------------------
+
   - id: STORAGE_MODE_WORLD_READABLE
-    title: "World-Readable/Writable File Mode"
+    title: "Deprecated World-Accessible File Mode"
     owasp: "M9: Insecure Data Storage"
     severity: "High"
+    confidence: "High"
     extensions: [".java", ".kt"]
-    pattern: "MODE_WORLD_READABLE|MODE_WORLD_WRITEABLE"
-    description: "Exposes app files to other applications on the device."
-    remediation: "Use Context.MODE_PRIVATE or EncryptedFile."
+    match_scope: "line"
+    pattern: |-
+      \bMODE_WORLD_(?:READABLE|WRITEABLE)\b
+    description: >
+      Deprecated Android world-readable or world-writable
+      file access constants were detected.
+    remediation: >
+      Replace insecure file-sharing modes with MODE_PRIVATE.
+      Use controlled ContentProvider sharing when file sharing
+      is required.
+    false_positive_note: >
+      A match in comments or unused code does not prove
+      that an insecure file is actually created.
+
+  - id: STORAGE_SHARED_PREFERENCES
+    title: "Potentially Insecure SharedPreferences Storage"
+    owasp: "M9: Insecure Data Storage"
+    severity: "Low"
+    confidence: "High"
+    extensions: [".java", ".kt"]
+    match_scope: "line"
+    pattern: |-
+      \b(?:getSharedPreferences|PreferenceManager\.getDefaultSharedPreferences)\s*\(
+    description: >
+      Standard Android SharedPreferences API usage was detected.
+      The API does not provide automatic encryption.
+    remediation: >
+      Avoid storing passwords, authentication tokens or other
+      sensitive values in standard SharedPreferences.
+      Use Android Keystore-backed encryption where necessary.
+    false_positive_note: >
+      SharedPreferences is suitable for non-sensitive settings.
+      API usage alone is not a vulnerability.
+
+  - id: STORAGE_UNENCRYPTED_SQLITE
+    title: "Potentially Unencrypted SQLite Database"
+    owasp: "M9: Insecure Data Storage"
+    severity: "Low"
+    confidence: "High"
+    extensions: [".java", ".kt"]
+    match_scope: "line"
+    pattern: |-
+      \b(?:openOrCreateDatabase|SQLiteOpenHelper)\b
+    description: >
+      Standard SQLite database functionality was detected.
+      SQLite does not automatically encrypt database contents.
+    remediation: >
+      Assess the sensitivity of stored data. Use SQLCipher
+      or another suitable encryption mechanism if sensitive
+      information must be stored locally.
+    false_positive_note: >
+      SQLite usage is not inherently insecure. Non-sensitive
+      application data can be stored in a standard database.
+
+  - id: STORAGE_EXTERNAL_STORAGE
+    title: "Potentially Insecure External Storage Access"
+    owasp: "M9: Insecure Data Storage"
+    severity: "Medium"
+    confidence: "Medium"
+    extensions: [".java", ".kt"]
+    match_scope: "line"
+    pattern: |-
+      \b(?:Environment\.getExternalStorageDirectory|getExternalStoragePublicDirectory)\s*\(
+    description: >
+      Shared external storage access was detected.
+      Sensitive information stored in shared locations may
+      be exposed to other applications or users.
+    remediation: >
+      Store sensitive files in internal application storage.
+      Encrypt sensitive files and apply appropriate access controls.
+    false_positive_note: >
+      Public external storage may be appropriate for user-visible
+      media. Not all external storage access is vulnerable.
+
+  - id: STORAGE_EXTERNAL_APP_DIRECTORY
+    title: "Application-Specific External Storage Usage"
+    owasp: "M9: Insecure Data Storage"
+    severity: "Low"
+    confidence: "High"
+    extensions: [".java", ".kt"]
+    match_scope: "line"
+    pattern: |-
+      \bgetExternalFilesDir\s*\(
+    description: >
+      The application accesses its app-specific external storage
+      directory.
+    remediation: >
+      Avoid storing unencrypted credentials or highly sensitive
+      information in external storage. Prefer internal storage
+      for sensitive application data.
+    false_positive_note: >
+      App-specific external directories have stronger isolation
+      than shared external storage on modern Android versions.
+      API usage alone is not a vulnerability.
+
+  # ------------------------------------------------------------
+  # 3. INSECURE DATA STORAGE - IOS
+  # ------------------------------------------------------------
+
+  - id: STORAGE_IOS_USERDEFAULTS
+    title: "Potentially Insecure iOS UserDefaults Storage"
+    owasp: "M9: Insecure Data Storage"
+    severity: "Low"
+    confidence: "High"
+    extensions: [".swift", ".m", ".mm", ".h"]
+    match_scope: "line"
+    pattern: |-
+      \b(?:NSUserDefaults|UserDefaults\.standard)\b
+    description: >
+      iOS UserDefaults API usage was detected. It is intended
+      for application preferences rather than sensitive credentials.
+    remediation: >
+      Store passwords, tokens and cryptographic keys in the
+      iOS Keychain instead of UserDefaults.
+    false_positive_note: >
+      UserDefaults is appropriate for non-sensitive preferences.
+
+  # ------------------------------------------------------------
+  # 4. SENSITIVE INFORMATION IN LOGS
+  # ------------------------------------------------------------
+
+  - id: LOG_SENSITIVE_DATA
+    title: "Potential Sensitive Information in Application Logs"
+    owasp: "M9: Insecure Data Storage"
+    severity: "Medium"
+    confidence: "Medium"
+    extensions: [".java", ".kt"]
+    match_scope: "line"
+    pattern: |-
+      (?i)\b(?:Log\.[dviwe]|System\.out\.print(?:ln)?)\s*\([^;\r\n]*(?:password|passwd|secret|token|api[_-]?key|credit[_ -]?card|ssn|cvv|pin|authorization|auth[_-]?token)[^;\r\n]*\)
+    description: >
+      An Android logging statement appears to contain a
+      sensitive-data-related keyword.
+    remediation: >
+      Remove sensitive information from application logs.
+      Use sanitized logging and disable verbose diagnostic
+      logging in production builds.
+    false_positive_note: >
+      A log message may mention a sensitive keyword without
+      logging the sensitive value. Inspect arguments and
+      variable data flow before confirming.
+
+  # ------------------------------------------------------------
+  # 5. INSUFFICIENT CRYPTOGRAPHY
+  # ------------------------------------------------------------
 
   - id: CRYPTO_WEAK_HASH
-    title: "Weak Hash Algorithm (MD5 / SHA-1)"
+    title: "Use of Weak Hashing Algorithm"
     owasp: "M10: Insufficient Cryptography"
     severity: "Medium"
+    confidence: "High"
     extensions: [".java", ".kt"]
-    pattern: 'MessageDigest\.getInstance\(["''](MD5|SHA-1|SHA1)["'']\)'
-    description: "MD5 and SHA-1 are vulnerable to collision attacks."
-    remediation: "Use SHA-256 or SHA-512."
+    match_scope: "line"
+    pattern: |-
+      (?i)\bMessageDigest\s*\.\s*getInstance\s*\(\s*["'](?:MD5|SHA-?1)["']\s*\)
+    description: >
+      The application requests the MD5 or SHA-1 hashing algorithm.
+      These algorithms have known collision weaknesses.
+    remediation: >
+      Use SHA-256 or SHA-512 for general cryptographic hashing
+      where appropriate. For password storage, use Argon2id,
+      bcrypt or PBKDF2 with a unique salt.
+    false_positive_note: >
+      Assess the purpose of the hash. Legacy compatibility,
+      checksums and security-sensitive integrity verification
+      have different risk implications.
+
+  # ------------------------------------------------------------
+  # 6. INSECURE NETWORK COMMUNICATION
+  # ------------------------------------------------------------
 
   - id: NETWORK_HTTP_URL
     title: "Hardcoded Cleartext HTTP URL"
     owasp: "M5: Insecure Communication"
     severity: "Medium"
-    extensions: [".java", ".kt", ".xml"]
-    pattern: 'http://(?!schemas\.android\.com|www\.w3\.org|ns\.adobe\.com)[a-zA-Z0-9.-]+'
-    description: "Unencrypted HTTP traffic can be intercepted or tampered with."
-    remediation: "Switch all endpoints to HTTPS."
+    confidence: "Medium"
+    extensions: [".java", ".kt", ".xml", ".swift", ".m", ".plist", ".json"]
+    match_scope: "file"
+    pattern: |-
+      (?i)\bhttp://(?!(?:schemas\.android\.com|www\.w3\.org|ns\.adobe\.com)(?:/|$))[a-z0-9.-]+(?::[0-9]{1,5})?(?:[/?#][^\s"'<>]*)?
+    description: >
+      A cleartext HTTP URL was detected in application code
+      or resources. Network requests to such endpoints may
+      expose transmitted information.
+    remediation: >
+      Replace production HTTP endpoints with HTTPS.
+      Enforce secure network communication using Android
+      Network Security Configuration or appropriate iOS
+      App Transport Security policies.
+    false_positive_note: >
+      XML namespace URLs are excluded. Local development
+      endpoints, documentation URLs and URLs never used for
+      network communication may not represent vulnerabilities.
+
+  # ------------------------------------------------------------
+  # 7. SSL/TLS CERTIFICATE VALIDATION
+  # ------------------------------------------------------------
+
+  - id: NETWORK_INSECURE_TRUST_MANAGER
+    title: "Insecure SSL Certificate Validation"
+    owasp: "M5: Insecure Communication"
+    severity: "Critical"
+    confidence: "High"
+    extensions: [".java", ".kt"]
+    match_scope: "file"
+    pattern: |-
+      (?i)\bcheckServerTrusted\s*\([^)]*\)\s*\{\s*\}
+    description: >
+      An empty certificate-validation method was detected.
+      This may cause the application to trust unverified
+      server certificates.
+    remediation: >
+      Implement proper certificate-chain validation.
+      Never accept all certificates. Use the platform's
+      default trust manager unless justified otherwise.
+    false_positive_note: >
+      Inspect the complete TrustManager implementation.
+      An abstract method declaration alone does not establish
+      that certificate validation is bypassed.
+
+  - id: NETWORK_INSECURE_HOSTNAME_VERIFIER
+    title: "Hostname Verification Disabled"
+    owasp: "M5: Insecure Communication"
+    severity: "High"
+    confidence: "Medium"
+    extensions: [".java", ".kt"]
+    match_scope: "file"
+    pattern: |-
+      (?i)\bALLOW_ALL_HOSTNAME_VERIFIER\b|\bverify\s*\(\s*(?:String\s+\w+\s*,\s*SSLSession\s+\w+|[^)]*SSLSession[^)]*)\s*\)\s*\{\s*return\s+true\s*;
+    description: >
+      An unsafe hostname verifier constant or a verify() method
+      that unconditionally returns true was detected.
+    remediation: >
+      Use the default HTTPS hostname verifier.
+      Never accept arbitrary server hostnames.
+    false_positive_note: >
+      Inspect the complete HostnameVerifier implementation to
+      confirm it is actively attached to a network client.
+
+  # ------------------------------------------------------------
+  # 8. ANDROID WEBVIEW SECURITY
+  # ------------------------------------------------------------
+
+  - id: ANDROID_WEBVIEW_JAVASCRIPT_ENABLED
+    title: "WebView JavaScript Enabled"
+    owasp: "M8: Security Misconfiguration"
+    severity: "Low"
+    confidence: "High"
+    extensions: [".java", ".kt"]
+    match_scope: "line"
+    pattern: |-
+      (?i)\.setJavaScriptEnabled\s*\(\s*true\s*\)
+    description: >
+      JavaScript execution is enabled in an Android WebView.
+      This may increase the attack surface when untrusted
+      web content is loaded.
+    remediation: >
+      Disable JavaScript when unnecessary. Restrict navigation
+      to trusted origins, avoid exposing dangerous JavaScript
+      interfaces and validate loaded content.
+    false_positive_note: >
+      JavaScript is a legitimate WebView feature. Its presence
+      alone does not establish a vulnerability.
+
+  - id: ANDROID_WEBVIEW_FILE_ACCESS
+    title: "Potentially Unsafe WebView File Access"
+    owasp: "M8: Security Misconfiguration"
+    severity: "Medium"
+    confidence: "High"
+    extensions: [".java", ".kt"]
+    match_scope: "line"
+    pattern: |-
+      (?i)\.setAllowFileAccess\s*\(\s*true\s*\)
+    description: >
+      WebView file access is explicitly enabled. This may
+      expose local application files when combined with
+      untrusted WebView content or unsafe navigation.
+    remediation: >
+      Disable file access unless required. Avoid loading
+      untrusted content and restrict WebView navigation.
+    false_positive_note: >
+      File access may be required for legitimate functionality.
+      Assess content origin and other WebView settings.
