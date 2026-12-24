@@ -431,9 +431,127 @@ rules:
       Inspect the complete HostnameVerifier implementation to
       confirm it is actively attached to a network client.
 
-  # ------------------------------------------------------------
-  # 8. ANDROID WEBVIEW SECURITY
-  # ------------------------------------------------------------
+  - id: NETWORK_WEBVIEW_SSL_PROCEED
+    title: "WebView Ignores SSL Certificate Errors"
+    owasp: "M5: Insecure Communication"
+    severity: "Critical"
+    confidence: "High"
+    extensions: [".java", ".kt"]
+    match_scope: "file"
+    pattern: |-
+      (?i)onReceivedSslError\s*\([^)]*\)\s*\{[^}]*\.proceed\s*\(\s*\)
+    description: >
+      The WebView overrides onReceivedSslError and calls proceed(),
+      silently accepting invalid or untrusted TLS certificates.
+    remediation: >
+      Call handler.cancel() instead of handler.proceed(), and never
+      bypass TLS certificate errors in production builds.
+    false_positive_note: >
+      Verify whether proceed() is strictly gated behind a debug-only
+      build flag.
+
+  - id: NETWORK_IOS_TLS_TRUST_BYPASS
+    title: "Potential iOS TLS Certificate Validation Bypass"
+    owasp: "M5: Insecure Communication"
+    severity: "High"
+    confidence: "Medium"
+    extensions: [".swift", ".m", ".mm"]
+    match_scope: "file"
+    pattern: |-
+      (?i)didReceiveChallenge[\s\S]{0,400}(?:useCredential|URLCredential\s*\(\s*trust:|credentialForTrust:)
+    description: >
+      A URLSession/NSURLConnection authentication challenge handler
+      creates a credential directly from serverTrust. Without strict
+      certificate/pinning checks, this can bypass TLS validation.
+    remediation: >
+      Validate the certificate chain and hostname strictly using
+      SecTrustEvaluateWithError or rely on the default iOS TLS stack.
+    false_positive_note: >
+      Certificate pinning implementations also use didReceiveChallenge
+      with URLCredential; inspect the evaluation logic manually.
+
+  # ============================================================
+  # 8. ANDROID WEBVIEW SECURITY (ADDITIONS)
+  # ============================================================
+
+  - id: ANDROID_WEBVIEW_FILE_ACCESS_FROM_URLS
+    title: "WebView Allows File Access from File URLs"
+    owasp: "M8: Security Misconfiguration"
+    severity: "High"
+    confidence: "High"
+    extensions: [".java", ".kt"]
+    match_scope: "line"
+    pattern: |-
+      (?i)\.setAllowFileAccessFromFileURLs\s*\(\s*true\s*\)
+    description: >
+      JavaScript running in a file:// context is permitted to read
+      other local files, increasing the risk of file-based XSS and
+      local data exfiltration.
+    remediation: >
+      Set setAllowFileAccessFromFileURLs(false) and migrate local
+      assets to WebViewAssetLoader over https://.
+    false_positive_note: >
+      Defaults to false on Android 4.1+ (API 16+) and is deprecated
+      since API 30.
+
+  - id: ANDROID_WEBVIEW_UNIVERSAL_FILE_ACCESS
+    title: "WebView Allows Universal Access from File URLs"
+    owasp: "M8: Security Misconfiguration"
+    severity: "Critical"
+    confidence: "High"
+    extensions: [".java", ".kt"]
+    match_scope: "line"
+    pattern: |-
+      (?i)\.setAllowUniversalAccessFromFileURLs\s*\(\s*true\s*\)
+    description: >
+      JavaScript in a file:// context can bypass the Same-Origin Policy
+      and access resources from any origin, enabling cross-origin data
+      theft and file-based XSS.
+    remediation: >
+      Set setAllowUniversalAccessFromFileURLs(false) and use
+      WebViewAssetLoader instead of loading file:// URLs.
+    false_positive_note: >
+      Defaults to false on API 16+ and is deprecated since API 30.
+
+  - id: ANDROID_WEBVIEW_JS_INTERFACE
+    title: "WebView JavaScript Interface Exposed"
+    owasp: "M4: Insufficient Input/Output Validation"
+    severity: "High"
+    confidence: "Medium"
+    extensions: [".java", ".kt"]
+    match_scope: "line"
+    pattern: |-
+      (?i)\.addJavascriptInterface\s*\(
+    description: >
+      A native Java/Kotlin object is exposed to JavaScript running
+      inside a WebView. If untrusted pages can be loaded, attackers
+      may invoke exposed methods to steal tokens or perform actions.
+    remediation: >
+      Avoid exposing sensitive native methods via addJavascriptInterface.
+      Validate all loaded URLs against a strict allowlist or prefer
+      WebViewCompat.addWebMessageListener / postWebMessage.
+    false_positive_note: >
+      Safe only when strictly restricted to trusted origins and
+      minimal @JavascriptInterface methods.
+
+  - id: ANDROID_WEBVIEW_DEBUGGING_ENABLED
+    title: "WebView Remote Debugging Enabled"
+    owasp: "M8: Security Misconfiguration"
+    severity: "Medium"
+    confidence: "High"
+    extensions: [".java", ".kt"]
+    match_scope: "line"
+    pattern: |-
+      (?i)WebView\.setWebContentsDebuggingEnabled\s*\(\s*true\s*\)
+    description: >
+      Remote WebView debugging via Chrome DevTools is explicitly enabled.
+      In release builds, this allows inspection of DOM, cookies, and
+      session tokens.
+    remediation: >
+      Disable WebView debugging in release builds or guard it with
+      if (BuildConfig.DEBUG).
+    false_positive_note: >
+      Acceptable in debug builds only.
 
   - id: ANDROID_WEBVIEW_JAVASCRIPT_ENABLED
     title: "WebView JavaScript Enabled"
