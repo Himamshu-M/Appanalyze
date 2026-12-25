@@ -727,5 +727,24 @@ sample check on yaml day 7 rules
                
                                           
    
-                
+    (.venv) PS D:\Appanalyze> # Android (DIVA)
+(.venv) PS D:\Appanalyze> py main.py --platform android --target workspace\android --out reports\diva_report.json
+
+=== Appanalyze Scan (ANDROID) ===
+[*] Analyzing manifest: D:\Appanalyze\workspace\android\apktool_out\AndroidManifest.xml
+[*] Running rule engine on: D:\Appanalyze\workspace\android\jadx_out\sources
+[*] Running rule engine on: D:\Appanalyze\workspace\android\apktool_out\res
+
+--- Scan Summary ---
+Total Findings : 40
+  High      : 2
+  Medium    : 22
+  Low       : 16
+
+By OWASP Mobile Top 10 (2024):
+  M5: Insecure Communication                   : 1
+  M8: Security Misconfiguration                : 8
+  M9: Insecure Data Storage                    : 31
+
+[+] Report saved to: D:\Appanalyze\reports\diva_report.json            
                                           

@@ -1,0 +1,45 @@
+{
+  "generated_at": "2026-12-25T10:59:05.483709+00:00",
+  "platform": "ios",
+  "target": "D:\\Appanalyze\\workspace\\ios",
+  "metadata": {
+    "bundle_id": "com.highaltitudehacks.DVIAswiftv2",
+    "version": "2.0"
+  },
+  "summary": {
+    "total_findings": 2,
+    "by_severity": {
+      "Critical": 0,
+      "High": 1,
+      "Medium": 0,
+      "Low": 0,
+      "Info": 1
+    },
+    "by_owasp": {
+      "M5: Insecure Communication": 1,
+      "M8: Security Misconfiguration": 1
+    }
+  },
+  "findings": [
+    {
+      "rule_id": "IOS_ATS_ARBITRARY_LOADS",
+      "title": "App Transport Security Disabled (NSAllowsArbitraryLoads)",
+      "severity": "High",
+      "owasp": "M5: Insecure Communication",
+      "file": "D:\\Appanalyze\\workspace\\ios\\unzipped\\Payload\\DVIA-v2.app\\Info.plist",
+      "description": "NSAllowsArbitraryLoads is set to true, disabling HTTPS enforcement globally.",
+      "evidence": "NSAppTransportSecurity -> NSAllowsArbitraryLoads = true",
+      "remediation": "Remove NSAllowsArbitraryLoads or set it to false, and enforce HTTPS."
+    },
+    {
+      "rule_id": "IOS_MISSING_PRIVACY_DESCRIPTIONS",
+      "title": "Privacy Usage Description Keys Not Declared",
+      "severity": "Info",
+      "owasp": "M8: Security Misconfiguration",
+      "file": "D:\\Appanalyze\\workspace\\ios\\unzipped\\Payload\\DVIA-v2.app\\Info.plist",
+      "description": "The following privacy keys are not present in Info.plist. If the app accesses these APIs at runtime, iOS will terminate the app.",
+      "evidence": "NSMicrophoneUsageDescription, NSLocationWhenInUseUsageDescription, NSLocationAlwaysAndWhenInUseUsageDescription, NSContactsUsageDescription, NSPhotoLibraryUsageDescription, NSBluetoothAlwaysUsageDescription, NSCalendarsUsageDescription, NSUserTrackingUsageDescription",
+      "remediation": "Add only the usage description keys corresponding to permissions the app actually uses."
+    }
+  ]
+}
